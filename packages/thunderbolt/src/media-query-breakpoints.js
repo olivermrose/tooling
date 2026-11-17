@@ -48,7 +48,7 @@ export function mediaQueryBreakpoints(breakpoints = breakpointsTailwind) {
 				mediaType = query.mediaType.replace("max-", "");
 			}
 
-			if (!breakpoints[mediaType]) return query;
+			if (!breakpoints[mediaType]) return;
 
 			return {
 				mediaType: "all",

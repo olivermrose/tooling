@@ -10,12 +10,19 @@
 export function headingPseudo() {
 	return {
 		Selector(selector) {
-			return selector.map((component) => {
+			let changed = false;
+
+			// Return `[selector]`, not a bare selector: `composeVisitors` treats any
+			// returned array as a list of replacements, so a bare selector would be
+			// split into its components and passed one at a time to the next visitor.
+			const result = selector.map((component) => {
 				if (
 					component.type === "pseudo-class" &&
 					component.kind === "custom" &&
 					component.name === "heading"
 				) {
+					changed = true;
+
 					return {
 						type: "pseudo-class",
 						kind: "is",
@@ -30,6 +37,8 @@ export function headingPseudo() {
 
 				return component;
 			});
+
+			return changed ? [result] : undefined;
 		},
 	};
 }
