@@ -1,0 +1,43 @@
+{
+	"name": "@rosehaven/oxlint-config",
+	"version": "1.0.0",
+	"description": "Opinionated shared oxlint config",
+	"type": "module",
+	"exports": {
+		".": "./dist/index.mjs"
+	},
+	"types": "./dist/index.d.mts",
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"build": "tsdown",
+		"dev": "tsdown --watch",
+		"typecheck": "tsc",
+		"prepublishOnly": "pnpm build"
+	},
+	"keywords": [
+		"oxlint",
+		"oxc",
+		"lint",
+		"config"
+	],
+	"author": "Oliver Rose <hello@olivermrose.com>",
+	"license": "MIT",
+	"packageManager": "pnpm@12.11.2",
+	"peerDependencies": {
+		"eslint-plugin-perfectionist": "^5.14.0",
+		"oxlint": "^1.96.0"
+	},
+	"peerDependenciesMeta": {
+		"eslint-plugin-perfectionist": {
+			"optional": true
+		}
+	},
+	"devDependencies": {
+		"eslint-plugin-perfectionist": "^5.14.0",
+		"oxlint": "^1.96.0",
+		"tsdown": "^0.23.8",
+		"typescript": "^7.0.2"
+	}
+}
